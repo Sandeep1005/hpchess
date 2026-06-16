@@ -128,6 +128,12 @@ static void process_cmd_vel(
     motor_set_velocity(
         v,
         w);
+    Serial.print(
+        "[MQTT] Bot velocity is set to"
+    );
+    Serial.print(v);
+    Serial.print(w);
+
 }
 
 static void mqtt_callback(
