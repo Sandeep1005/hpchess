@@ -34,15 +34,6 @@ void scheduler_run()
     uint32_t now = millis();
 
     // ---------------------------------------------
-    // Heartbeat Task
-    // ---------------------------------------------
-    if ((now - last_heartbeat) >= HEARTBEAT_INTERVAL_MS)
-    {
-        last_heartbeat = now;
-        heartbeat_process();
-    }
-
-    // ---------------------------------------------
     // Battery Monitor Task
     // ---------------------------------------------
     if ((now - last_battery) >=
@@ -50,6 +41,15 @@ void scheduler_run()
     {
         last_battery = now;
         battery_process();
+    }
+
+    // ---------------------------------------------
+    // Heartbeat Task
+    // ---------------------------------------------
+    if ((now - last_heartbeat) >= HEARTBEAT_INTERVAL_MS)
+    {
+        last_heartbeat = now;
+        heartbeat_process();
     }
 
     // Additional periodic tasks can be inserted

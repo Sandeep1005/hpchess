@@ -12,11 +12,11 @@
 // ------------------------------
 constexpr uint8_t PIN_LEFT_IN1  = D1;
 constexpr uint8_t PIN_LEFT_IN2  = D2;
-constexpr uint8_t PIN_RIGHT_IN1 = D3;
-constexpr uint8_t PIN_RIGHT_IN2 = D4;
+constexpr uint8_t PIN_RIGHT_IN1 = D5;
+constexpr uint8_t PIN_RIGHT_IN2 = D6;
 
-constexpr uint8_t PIN_LEFT_PWM  = D5;   // ENA
-constexpr uint8_t PIN_RIGHT_PWM = D6;   // ENB
+constexpr uint8_t PIN_LEFT_PWM  = D8;   // ENA
+constexpr uint8_t PIN_RIGHT_PWM = D7;   // ENB
 
 // ------------------------------
 // Status LED
@@ -36,10 +36,10 @@ constexpr uint8_t PIN_BATTERY_ADC = A0;
 // These values act as defaults.
 // Future versions will overwrite these using EEPROM.
 
-constexpr char DEFAULT_WIFI_SSID[]     = "Bsrao";
-constexpr char DEFAULT_WIFI_PASSWORD[] = "Srinu@1970";
+constexpr char DEFAULT_WIFI_SSID[]     = "ACT-ai_102792860087";
+constexpr char DEFAULT_WIFI_PASSWORD[] = "53511048";
 
-constexpr char DEFAULT_MQTT_SERVER[]   = "192.168.29.67";
+constexpr char DEFAULT_MQTT_SERVER[]   = "192.168.1.15";
 constexpr uint16_t DEFAULT_MQTT_PORT   = 1883;
 
 
@@ -48,6 +48,8 @@ constexpr uint16_t DEFAULT_MQTT_PORT   = 1883;
 =========================================================*/
 
 constexpr char DEFAULT_ROBOT_ID[] = "robot_01";
+
+constexpr char APRIL_TAG[] = "0";
 
 constexpr char FIRMWARE_VERSION[] = "bot_os_v1.0.0";
 

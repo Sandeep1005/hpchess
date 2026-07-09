@@ -28,6 +28,7 @@
 // ----------------------------------------------------------
 
 String boot_id;
+uint32_t loop_duration_ms;
 
 // ----------------------------------------------------------
 // Generate runtime boot ID
@@ -108,11 +109,49 @@ void setup()
 }
 
 // ----------------------------------------------------------
+// For printing average loop duration
+// ----------------------------------------------------------
+constexpr uint16_t LOOP_HISTORY_SIZE = 100;
+
+uint32_t loop_times[LOOP_HISTORY_SIZE] = {0}; // Loop durations in microseconds
+uint16_t loop_index = 0;                      // Next write position
+bool loop_history_full = false;
+
+void print_mean_loop_time()
+{
+    uint16_t count = loop_history_full ? LOOP_HISTORY_SIZE : loop_index;
+
+    if (count == 0)
+    {
+        Serial.println("No loop timing data available.");
+        return;
+    }
+
+    uint64_t sum = 0;
+
+    for (uint16_t i = 0; i < count; i++)
+    {
+        sum += loop_times[i];
+    }
+
+    float mean = static_cast<float>(sum) / count;
+
+    Serial.print("Mean loop time: ");
+    Serial.print(mean);
+    Serial.println(" ms");
+}
+
+// ----------------------------------------------------------
 // Cooperative Main Event Loop
 // ----------------------------------------------------------
 
 void loop()
 {
+    // ------------------------------------------------------
+    // Tracking loop duration
+    // ------------------------------------------------------
+    uint32_t start_time = millis();
+
     // ------------------------------------------------------
     // Connectivity Management
     // ------------------------------------------------------
@@ -147,4 +186,24 @@ void loop()
 
     // Yield to ESP8266 background tasks.
     yield();
+
+    // Measure loop execution time
+    loop_duration_ms = millis() - start_time;
+
+    // Store in circular buffer
+    loop_times[loop_index] = loop_duration_ms;
+
+    loop_index++;
+
+    if (loop_index >= LOOP_HISTORY_SIZE)
+    {
+        loop_index = 0;
+        loop_history_full = true;
+    }
+
+    // Print average loop time every 1000 loops
+    if (loop_index == 0)
+    {
+        print_mean_loop_time();
+    }
 }
